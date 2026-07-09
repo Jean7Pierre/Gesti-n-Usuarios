@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { getData } from './api/users'
 import type { MappedUserResult, UserIdentity } from './types'
-import { Header } from './components/header/Header'
+import { Header } from './components/layout/header/Header'
 
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
