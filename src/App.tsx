@@ -1,12 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
-import datos from './mock/api-mock.json'
-import type { RandomUserResponse, UserResult } from './types'
+import type { RandomUserResponse } from './types'
 
-const RESPONSE_API = datos as RandomUserResponse
+interface MappedUserResult {
+  uuid: string
+  imageUrl: string
+  firstName: string
+  lastName: string
+  country: string
+}
 
 function App() {
-  const [users] = useState<UserResult[]>(RESPONSE_API.results)
+  const [users, setUsers] = useState<MappedUserResult[]>([])
+
+  useEffect(() => {
+    fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
+      .then((response) => response.json())
+      .then((data: RandomUserResponse) => {
+        const mappedData = data.results.map((user) => {
+          return {
+            uuid: user.login.uuid,
+            imageUrl: user.picture.thumbnail,
+            firstName: user.name.first,
+            lastName: user.name.last,
+            country: user.location.country
+          }
+        })
+        setUsers(mappedData)
+      })
+      .catch((error) => console.log(error))
+  }, [])
 
   return (
     <>
@@ -59,19 +82,19 @@ function App() {
             {users.map((user) => {
               return (
                 <tr
-                  key={user.login.uuid}
+                  key={user.uuid}
                   className="border-b border-slate-800 hover:bg-slate-700/50 transition-colors duration-200 text-slate-300"
                 >
                   <td className="p-4">
                     <img
                       className="rounded-full w-12 h-12 object-cover"
-                      src={user.picture.thumbnail}
-                      alt={`Image's ${user.name.first}-${user.location.city}`}
+                      src={user.imageUrl}
+                      alt={`Image's ${user.firstName}-${user.country}`}
                     />
                   </td>
-                  <td className="p-4 align-middle text-left">{user.name.first}</td>
-                  <td className="p-4 align-middle text-left">{user.name.last}</td>
-                  <td className="p-4 align-middle text-left">{user.location.country}</td>
+                  <td className="p-4 align-middle text-left">{user.firstName}</td>
+                  <td className="p-4 align-middle text-left">{user.lastName}</td>
+                  <td className="p-4 align-middle text-left">{user.country}</td>
                   <td className="p-4 align-middle text-left">
                     <button className="bg-red-700 hover:bg-red-800 text-white font-semibold py-1 px-3 rounded-lg shadow-sm transition-colors duration-300">
                       Borrar
