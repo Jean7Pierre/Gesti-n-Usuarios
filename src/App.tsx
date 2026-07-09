@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import type { RandomUserResponse } from './types.d'
 
@@ -17,6 +17,7 @@ function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
   const [changeColorRow, setChangeColorRow] = useState(false)
   const [sorting, setSorting] = useState(false)
+  const initialStateRef = useRef<MappedUserResult[]>([])
 
   useEffect(() => {
     fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
@@ -32,6 +33,7 @@ function App() {
           }
         })
         setUsers(mappedData)
+        initialStateRef.current = mappedData
       })
       .catch((error) => console.log(error))
   }, [])
@@ -52,6 +54,10 @@ function App() {
     setUsers((prevState) => prevState.filter((user) => user.uuid !== uuid))
   }
 
+  const handleResetInitialState = () => {
+    setUsers(initialStateRef.current)
+  }
+
   return (
     <>
       <header className="p-6 flex flex-col items-center gap-6">
@@ -69,7 +75,10 @@ function App() {
           >
             Ordenar País
           </button>
-          <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+          <button
+            onClick={handleResetInitialState}
+            className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
+          >
             Resetear todo
           </button>
           <form onSubmit={(event) => event.preventDefault()}>
