@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import type { RandomUserResponse } from './types'
+import type { RandomUserResponse } from './types.d'
 
 interface MappedUserResult {
   uuid: string
@@ -13,6 +13,7 @@ interface MappedUserResult {
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
   const [changeColorRow, setChangeColorRow] = useState(false)
+  const [sorting, setSorting] = useState(false)
 
   useEffect(() => {
     fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
@@ -37,6 +38,13 @@ function App() {
   }
 
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
+
+  const handleSortByCountry = () => {
+    setSorting(!sorting)
+  }
+
+  const filterByCountry = sorting ? users.toSorted((a, b) => a.country.localeCompare(b.country)) : users
+
   return (
     <>
       <header className="p-6 flex flex-col items-center gap-6">
@@ -48,7 +56,10 @@ function App() {
           >
             Colorear Filas
           </button>
-          <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+          <button
+            onClick={handleSortByCountry}
+            className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
+          >
             Ordenar País
           </button>
           <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
@@ -88,7 +99,7 @@ function App() {
             </tr>
           </thead>
           <tbody>
-            {users.map((user) => {
+            {filterByCountry.map((user) => {
               return (
                 <tr
                   key={user.uuid}
