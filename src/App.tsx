@@ -12,6 +12,7 @@ interface MappedUserResult {
 
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
+  const [changeColorRow, setChangeColorRow] = useState(false)
 
   useEffect(() => {
     fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
@@ -31,12 +32,20 @@ function App() {
       .catch((error) => console.log(error))
   }, [])
 
+  const handleChangeColorRow = () => {
+    setChangeColorRow(!changeColorRow)
+  }
+
+  const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
   return (
     <>
       <header className="p-6 flex flex-col items-center gap-6">
         <h1 className="text-4xl font-extrabold text-cyan-400 tracking-tight">Prueba Técnica</h1>
         <nav className="flex flex-wrap justify-center gap-4 items-center">
-          <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
+          <button
+            onClick={handleChangeColorRow}
+            className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
+          >
             Colorear Filas
           </button>
           <button className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300">
@@ -83,7 +92,7 @@ function App() {
               return (
                 <tr
                   key={user.uuid}
-                  className="border-b border-slate-800 hover:bg-slate-700/50 transition-colors duration-200 text-slate-300"
+                  className={`${oddEvenRowColor} border-b border-slate-800 hover:bg-slate-700/50 transition-colors duration-200 text-slate-300`}
                 >
                   <td className="p-4">
                     <img
