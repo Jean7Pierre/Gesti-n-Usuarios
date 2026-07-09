@@ -1,4 +1,4 @@
-import type { MappedUserResult, UserIdentity } from '../../../types'
+import type { MappedUserResult, UserIdentity } from '../../../types.d'
 import { RowTable } from './RowTable'
 
 interface Props {

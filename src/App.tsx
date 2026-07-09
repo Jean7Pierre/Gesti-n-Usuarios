@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { getData } from './api/users'
-import type { MappedUserResult, UserIdentity } from './types'
+import type { MappedUserResult, UserIdentity } from './types.d'
 import { Header } from './components/layout/header/Header'
 import { UserList } from './components/layout/body/UserList'
 
