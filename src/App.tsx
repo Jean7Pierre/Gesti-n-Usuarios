@@ -10,6 +10,9 @@ interface MappedUserResult {
   country: string
 }
 
+// Si en el futuro necesito algo mas que el uuid, lo agrego usando union type
+type UserIdentity = Pick<MappedUserResult, 'uuid'>
+
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -44,6 +47,10 @@ function App() {
   }
 
   const filterByCountry = sorting ? users.toSorted((a, b) => a.country.localeCompare(b.country)) : users
+
+  const handleDeleteUser = ({ uuid }: UserIdentity) => {
+    setUsers((prevState) => prevState.filter((user) => user.uuid !== uuid))
+  }
 
   return (
     <>
@@ -116,7 +123,10 @@ function App() {
                   <td className="p-4 align-middle text-left">{user.lastName}</td>
                   <td className="p-4 align-middle text-left">{user.country}</td>
                   <td className="p-4 align-middle text-left">
-                    <button className="bg-red-700 hover:bg-red-800 text-white font-semibold py-1 px-3 rounded-lg shadow-sm transition-colors duration-300">
+                    <button
+                      onClick={() => handleDeleteUser({ uuid: user.uuid })}
+                      className="bg-red-700 hover:bg-red-800 text-white font-semibold py-1 px-3 rounded-lg shadow-sm transition-colors duration-300"
+                    >
                       Borrar
                     </button>
                   </td>
