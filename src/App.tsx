@@ -3,7 +3,7 @@ import './App.css'
 import { getData } from './api/users'
 import type { MappedUserResult, UserIdentity } from './types'
 import { Header } from './components/layout/header/Header'
-import { RowTable } from './components/layout/body/RowTable'
+import { UserList } from './components/layout/body/UserList'
 
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
@@ -48,39 +48,11 @@ function App() {
         handleSortByCountry={handleSortByCountry}
       />
       <main className="flex justify-center p-4">
-        <table className="w-full max-w-6xl border-collapse">
-          <thead className="bg-slate-800">
-            <tr>
-              <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
-                Foto
-              </th>
-              <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
-                Nombre
-              </th>
-              <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
-                Apellido
-              </th>
-              <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
-                Pais
-              </th>
-              <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
-                Acciones
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {filterByCountry.map((user) => {
-              return (
-                <RowTable
-                  key={user.uuid}
-                  user={user}
-                  handleDeleteUser={handleDeleteUser}
-                  oddEvenRowColor={oddEvenRowColor}
-                />
-              )
-            })}
-          </tbody>
-        </table>
+        <UserList
+          filterByCountry={filterByCountry}
+          handleDeleteUser={handleDeleteUser}
+          oddEvenRowColor={oddEvenRowColor}
+        />
       </main>
     </>
   )
