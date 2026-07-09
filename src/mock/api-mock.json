@@ -1,0 +1,570 @@
+{
+  "results": [
+    {
+      "gender": "male",
+      "name": {
+        "title": "Monsieur",
+        "first": "Jonas",
+        "last": "Riviere"
+      },
+      "location": {
+        "street": {
+          "number": 8832,
+          "name": "Avenue de L'Abbé-Roussel"
+        },
+        "city": "Disentis/Mustér",
+        "state": "Graubünden",
+        "country": "Switzerland",
+        "postcode": 1336,
+        "coordinates": {
+          "latitude": "-56.0883",
+          "longitude": "-6.6769"
+        },
+        "timezone": {
+          "offset": "+8:00",
+          "description": "Beijing, Perth, Singapore, Hong Kong"
+        }
+      },
+      "email": "jonas.riviere@example.com",
+      "login": {
+        "uuid": "8dde0358-edae-48db-8cd6-732c08d5e9d3",
+        "username": "ticklishkoala519",
+        "password": "sherman",
+        "salt": "42N3I2Rd",
+        "md5": "b1bf767cf2fb59a817ad34d95999ce11",
+        "sha1": "db1f04d2649885aa4730493d9405e00b3837dee9",
+        "sha256": "8f0a084369b5f5e71123948b1fcbfc4253b6ee78b0ab5c7622830bfeabac4775"
+      },
+      "dob": {
+        "date": "1958-09-16T22:41:54.054Z",
+        "age": 67
+      },
+      "registered": {
+        "date": "2005-09-19T01:37:46.427Z",
+        "age": 20
+      },
+      "phone": "077 838 68 12",
+      "cell": "078 547 64 42",
+      "id": {
+        "name": "AVS",
+        "value": "756.9707.5394.81"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/men/77.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/men/77.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/men/77.jpg"
+      },
+      "nat": "CH"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Mrs",
+        "first": "مهدیس",
+        "last": "حسینی"
+      },
+      "location": {
+        "street": {
+          "number": 6418,
+          "name": "آزادی"
+        },
+        "city": "ساری",
+        "state": "آذربایجان غربی",
+        "country": "Iran",
+        "postcode": 83183,
+        "coordinates": {
+          "latitude": "-40.7113",
+          "longitude": "57.3629"
+        },
+        "timezone": {
+          "offset": "+6:00",
+          "description": "Almaty, Dhaka, Colombo"
+        }
+      },
+      "email": "mhdys.hsyny@example.com",
+      "login": {
+        "uuid": "96c9764f-c1b8-45f7-829b-b17ca070d987",
+        "username": "organicgoose295",
+        "password": "minerva",
+        "salt": "JHCaM9vP",
+        "md5": "9c73d6f21c030e729527b8b336b6c439",
+        "sha1": "76470934d3dbe527abd6572b9ed273a2ffedf6da",
+        "sha256": "6fec6f0ac6c00453c6df290dc1dcef486b14ec920dbe8d7b1f6debf19a3ee246"
+      },
+      "dob": {
+        "date": "1978-12-15T19:49:49.329Z",
+        "age": 47
+      },
+      "registered": {
+        "date": "2015-11-12T12:09:24.159Z",
+        "age": 10
+      },
+      "phone": "028-67033441",
+      "cell": "0948-766-4892",
+      "id": {
+        "name": "",
+        "value": null
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/9.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/9.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/9.jpg"
+      },
+      "nat": "IR"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Mrs",
+        "first": "Izolda",
+        "last": "Kapetanović"
+      },
+      "location": {
+        "street": {
+          "number": 1529,
+          "name": "Cerska"
+        },
+        "city": "Smederevo",
+        "state": "Kosovo",
+        "country": "Serbia",
+        "postcode": 80515,
+        "coordinates": {
+          "latitude": "-88.2195",
+          "longitude": "41.6750"
+        },
+        "timezone": {
+          "offset": "+1:00",
+          "description": "Brussels, Copenhagen, Madrid, Paris"
+        }
+      },
+      "email": "izolda.kapetanovic@example.com",
+      "login": {
+        "uuid": "f5a99639-a14d-49b0-8577-37ccab7cf4db",
+        "username": "purplepeacock786",
+        "password": "monkey12",
+        "salt": "B229gAmE",
+        "md5": "f64e292e59c7af387ff0c39b1e940ab7",
+        "sha1": "8c8a641b3adef9a905f1bc626b302ec74f62bd6e",
+        "sha256": "b6a4fd47cc0c6c38415425ab10e2584469fc216613399a49cb6069eed17b09f1"
+      },
+      "dob": {
+        "date": "2000-06-17T03:14:40.567Z",
+        "age": 26
+      },
+      "registered": {
+        "date": "2002-05-11T13:47:56.282Z",
+        "age": 24
+      },
+      "phone": "037-3350-534",
+      "cell": "065-1407-364",
+      "id": {
+        "name": "SID",
+        "value": "638919254"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/24.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/24.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/24.jpg"
+      },
+      "nat": "RS"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Mrs",
+        "first": "Marie",
+        "last": "Johansen"
+      },
+      "location": {
+        "street": {
+          "number": 2682,
+          "name": "Gartnervej"
+        },
+        "city": "Kvistgaard",
+        "state": "Danmark",
+        "country": "Denmark",
+        "postcode": 51462,
+        "coordinates": {
+          "latitude": "-32.7245",
+          "longitude": "-78.0538"
+        },
+        "timezone": {
+          "offset": "+2:00",
+          "description": "Kaliningrad, South Africa"
+        }
+      },
+      "email": "marie.johansen@example.com",
+      "login": {
+        "uuid": "6722c3c7-ddf1-4637-9abc-f04cb5580857",
+        "username": "ticklishtiger154",
+        "password": "lover1",
+        "salt": "RpuADFzH",
+        "md5": "a1c96581f54bddce4d14462044363aeb",
+        "sha1": "8b92ab9d93ab50a751e8ba73b39943696cff5d5f",
+        "sha256": "8faf033ade0be3dca00ad8cb048825dfc5ca80a11d11edb54749865f3c304e99"
+      },
+      "dob": {
+        "date": "1981-06-27T12:04:44.665Z",
+        "age": 45
+      },
+      "registered": {
+        "date": "2017-09-20T19:35:07.223Z",
+        "age": 8
+      },
+      "phone": "18727606",
+      "cell": "86592930",
+      "id": {
+        "name": "CPR",
+        "value": "270681-5585"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/22.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/22.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/22.jpg"
+      },
+      "nat": "DK"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Ms",
+        "first": "Lissandra",
+        "last": "Freitas"
+      },
+      "location": {
+        "street": {
+          "number": 7145,
+          "name": "Rua Treze "
+        },
+        "city": "Maringá",
+        "state": "Paraná",
+        "country": "Brazil",
+        "postcode": 86271,
+        "coordinates": {
+          "latitude": "2.1883",
+          "longitude": "-108.4611"
+        },
+        "timezone": {
+          "offset": "+5:30",
+          "description": "Bombay, Calcutta, Madras, New Delhi"
+        }
+      },
+      "email": "lissandra.freitas@example.com",
+      "login": {
+        "uuid": "70b5a7a4-de2f-4397-bca4-5843627b3567",
+        "username": "whitezebra210",
+        "password": "gigi",
+        "salt": "4K2bh7uv",
+        "md5": "f751d18b1d1a61485b0e731229002fba",
+        "sha1": "f446e92fd2d3f49d3311f0e96c0d19d4cd6d61f9",
+        "sha256": "b29b790871aa2f92891032eda9e6c90d1cc6460466c26c39a667d0e9c85cd277"
+      },
+      "dob": {
+        "date": "1982-04-06T16:13:36.187Z",
+        "age": 44
+      },
+      "registered": {
+        "date": "2017-03-22T19:13:03.690Z",
+        "age": 9
+      },
+      "phone": "(27) 9177-9446",
+      "cell": "(15) 8456-1399",
+      "id": {
+        "name": "CPF",
+        "value": "268.610.095-93"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/89.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/89.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/89.jpg"
+      },
+      "nat": "BR"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Ms",
+        "first": "Lidija",
+        "last": "Sakić"
+      },
+      "location": {
+        "street": {
+          "number": 2994,
+          "name": "Makiška"
+        },
+        "city": "Novi Sad",
+        "state": "South Banat",
+        "country": "Serbia",
+        "postcode": 79662,
+        "coordinates": {
+          "latitude": "1.7165",
+          "longitude": "-31.9893"
+        },
+        "timezone": {
+          "offset": "+4:30",
+          "description": "Kabul"
+        }
+      },
+      "email": "lidija.sakic@example.com",
+      "login": {
+        "uuid": "88de0ac3-3dc4-4c91-ad99-e3f5098e9099",
+        "username": "lazypanda871",
+        "password": "junior",
+        "salt": "dWqBAkaG",
+        "md5": "72ceb80519ff7a09ba8e135205769690",
+        "sha1": "ec9110f0a6a2557941dcd10be2c212d03499edf8",
+        "sha256": "ec168a5e935d5923790d80ee9ba411d41edf214360660a14ac64dbfda3fcca22"
+      },
+      "dob": {
+        "date": "1986-04-11T03:06:20.366Z",
+        "age": 40
+      },
+      "registered": {
+        "date": "2014-05-13T15:36:56.529Z",
+        "age": 12
+      },
+      "phone": "034-8373-508",
+      "cell": "060-6900-930",
+      "id": {
+        "name": "SID",
+        "value": "199648396"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/23.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/23.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/23.jpg"
+      },
+      "nat": "RS"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Ms",
+        "first": "Louise",
+        "last": "Vincent"
+      },
+      "location": {
+        "street": {
+          "number": 869,
+          "name": "Avenue du Fort-Caire"
+        },
+        "city": "Le Mans",
+        "state": "Martinique",
+        "country": "France",
+        "postcode": 93877,
+        "coordinates": {
+          "latitude": "-4.5125",
+          "longitude": "164.3894"
+        },
+        "timezone": {
+          "offset": "+3:30",
+          "description": "Tehran"
+        }
+      },
+      "email": "louise.vincent@example.com",
+      "login": {
+        "uuid": "bbd88de9-d01e-4556-bf1a-be4be2bce77a",
+        "username": "yellowfish759",
+        "password": "malibu",
+        "salt": "dh2IFHzt",
+        "md5": "684e0c9b11fa7247b2815bd9452acc90",
+        "sha1": "fe5bb3246fa8be8a28b12ea8642ae84089ce3038",
+        "sha256": "2d5616aac5352607d54b07738d5f7a26fb3d53b1f854d1b4c6318fa407e46715"
+      },
+      "dob": {
+        "date": "1997-03-09T08:39:44.494Z",
+        "age": 29
+      },
+      "registered": {
+        "date": "2013-10-11T02:12:22.413Z",
+        "age": 12
+      },
+      "phone": "05-07-64-46-79",
+      "cell": "06-56-23-21-00",
+      "id": {
+        "name": "INSEE",
+        "value": "2970292939189 32"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/34.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/34.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/34.jpg"
+      },
+      "nat": "FR"
+    },
+    {
+      "gender": "male",
+      "name": {
+        "title": "Mr",
+        "first": "محمدپارسا",
+        "last": "پارسا"
+      },
+      "location": {
+        "street": {
+          "number": 7366,
+          "name": "آذربایجان"
+        },
+        "city": "بیرجند",
+        "state": "فارس",
+        "country": "Iran",
+        "postcode": 93600,
+        "coordinates": {
+          "latitude": "-69.1426",
+          "longitude": "21.3521"
+        },
+        "timezone": {
+          "offset": "-12:00",
+          "description": "Eniwetok, Kwajalein"
+        }
+      },
+      "email": "mhmdprs.prs@example.com",
+      "login": {
+        "uuid": "d79a25fe-3ac9-4200-b8f5-de6afa478cc0",
+        "username": "lazydog732",
+        "password": "1028",
+        "salt": "20L4gKCK",
+        "md5": "d84d641c24cf882ac66a429aacc40a13",
+        "sha1": "3ce85c3687a71c080c5e19a9e7e38d998d549bf7",
+        "sha256": "3c7f7591c177117530097450c47720f529a71f1dbd20f0865722fada723d00cf"
+      },
+      "dob": {
+        "date": "1948-02-04T23:04:59.873Z",
+        "age": 78
+      },
+      "registered": {
+        "date": "2019-11-30T11:52:17.761Z",
+        "age": 6
+      },
+      "phone": "099-01192062",
+      "cell": "0924-352-2866",
+      "id": {
+        "name": "",
+        "value": null
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/men/91.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/men/91.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/men/91.jpg"
+      },
+      "nat": "IR"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Mademoiselle",
+        "first": "Natasa",
+        "last": "Dufour"
+      },
+      "location": {
+        "street": {
+          "number": 7081,
+          "name": "Rue Louis-Garrand"
+        },
+        "city": "Hermance",
+        "state": "Uri",
+        "country": "Switzerland",
+        "postcode": 9627,
+        "coordinates": {
+          "latitude": "52.1598",
+          "longitude": "-84.6924"
+        },
+        "timezone": {
+          "offset": "+10:00",
+          "description": "Eastern Australia, Guam, Vladivostok"
+        }
+      },
+      "email": "natasa.dufour@example.com",
+      "login": {
+        "uuid": "7620878b-db93-4d7d-8c58-0d0ae11f412f",
+        "username": "beautifulkoala894",
+        "password": "flying",
+        "salt": "N9MWPqs6",
+        "md5": "1d048906fa269de6caf1e5fb0aad7187",
+        "sha1": "4f5c793bccdcf8332a449674a4bb9cecf3551b75",
+        "sha256": "48cc74a53f41a5457bcbe92bb55de521091b7312b470d51e47bb9f978b160a4b"
+      },
+      "dob": {
+        "date": "1957-10-15T09:55:19.373Z",
+        "age": 68
+      },
+      "registered": {
+        "date": "2021-11-15T08:50:12.347Z",
+        "age": 4
+      },
+      "phone": "075 566 94 86",
+      "cell": "076 333 31 85",
+      "id": {
+        "name": "AVS",
+        "value": "756.2635.8609.96"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/21.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/21.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/21.jpg"
+      },
+      "nat": "CH"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Miss",
+        "first": "Ayşe",
+        "last": "Okur"
+      },
+      "location": {
+        "street": {
+          "number": 6029,
+          "name": "Tunalı Hilmi Cd"
+        },
+        "city": "Batman",
+        "state": "Şırnak",
+        "country": "Turkey",
+        "postcode": 74351,
+        "coordinates": {
+          "latitude": "74.3578",
+          "longitude": "41.1213"
+        },
+        "timezone": {
+          "offset": "+4:00",
+          "description": "Abu Dhabi, Muscat, Baku, Tbilisi"
+        }
+      },
+      "email": "ayse.okur@example.com",
+      "login": {
+        "uuid": "7e5ea699-fc91-416a-a02d-988659f4be95",
+        "username": "ticklishrabbit703",
+        "password": "happy123",
+        "salt": "LNzpap9a",
+        "md5": "3664e63a23462e91758465d1e8a05b00",
+        "sha1": "7441d82667243fa8bfae16aed7ad3a3b4641686f",
+        "sha256": "cb8d40ad494448be7ac1f9a6542700abc8a7f857ee8bcc624a37a54b45cbb598"
+      },
+      "dob": {
+        "date": "1965-03-26T13:00:04.177Z",
+        "age": 61
+      },
+      "registered": {
+        "date": "2021-04-25T22:11:32.459Z",
+        "age": 5
+      },
+      "phone": "(147)-512-9635",
+      "cell": "(548)-884-2542",
+      "id": {
+        "name": "",
+        "value": null
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/60.jpg",
+        "medium": "https://randomuser.me/api/portraits/med/women/60.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/60.jpg"
+      },
+      "nat": "TR"
+    }
+  ],
+  "info": {
+    "seed": "api",
+    "results": 10,
+    "page": 1,
+    "version": "1.4"
+  }
+}
