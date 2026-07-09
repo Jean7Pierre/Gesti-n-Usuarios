@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import './App.css'
 import { getData } from './api/users'
 import type { MappedUserResult, UserIdentity } from './types.d'
@@ -32,9 +32,9 @@ function App() {
 
   const filterByCountry = sorting ? users.toSorted((a, b) => a.country.localeCompare(b.country)) : users
 
-  const handleDeleteUser = ({ uuid }: UserIdentity) => {
+  const handleDeleteUser = useCallback(({ uuid }: UserIdentity) => {
     setUsers((prevState) => prevState.filter((user) => user.uuid !== uuid))
-  }
+  }, [])
 
   const handleResetInitialState = () => {
     setUsers(initialStateRef.current)

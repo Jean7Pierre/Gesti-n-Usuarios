@@ -1,5 +1,5 @@
 import type { MappedUserResult, UserIdentity } from '../../../types.d'
-import { RowTable } from './RowTable'
+import RowTable from './RowTable'
 
 interface Props {
   filterByCountry: MappedUserResult[]

@@ -1,4 +1,5 @@
 import type { MappedUserResult, UserIdentity } from '../../../types.d'
+import React from 'react'
 
 interface Props {
   user: MappedUserResult
@@ -6,7 +7,7 @@ interface Props {
   handleDeleteUser: ({ uuid }: UserIdentity) => void
 }
 
-export const RowTable: React.FC<Props> = ({ user, oddEvenRowColor, handleDeleteUser }) => {
+const RowTable: React.FC<Props> = React.memo(({ user, oddEvenRowColor, handleDeleteUser }) => {
   return (
     <tr
       key={user.uuid}
@@ -32,4 +33,6 @@ export const RowTable: React.FC<Props> = ({ user, oddEvenRowColor, handleDeleteU
       </td>
     </tr>
   )
-}
+})
+
+export default RowTable
