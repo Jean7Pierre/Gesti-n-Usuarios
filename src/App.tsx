@@ -1,17 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import type { RandomUserResponse } from './types.d'
-
-interface MappedUserResult {
-  uuid: string
-  imageUrl: string
-  firstName: string
-  lastName: string
-  country: string
-}
-
-// Si en el futuro necesito algo mas que el uuid, lo agrego usando union type
-type UserIdentity = Pick<MappedUserResult, 'uuid'>
+import { getData } from './api/users'
+import type { MappedUserResult, UserIdentity } from './types'
 
 function App() {
   const [users, setUsers] = useState<MappedUserResult[]>([])
@@ -20,22 +10,12 @@ function App() {
   const initialStateRef = useRef<MappedUserResult[]>([])
 
   useEffect(() => {
-    fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
-      .then((response) => response.json())
-      .then((data: RandomUserResponse) => {
-        const mappedData = data.results.map((user) => {
-          return {
-            uuid: user.login.uuid,
-            imageUrl: user.picture.thumbnail,
-            firstName: user.name.first,
-            lastName: user.name.last,
-            country: user.location.country
-          }
-        })
-        setUsers(mappedData)
-        initialStateRef.current = mappedData
+    getData()
+      .then((data) => {
+        setUsers(data)
+        initialStateRef.current = data
       })
-      .catch((error) => console.log(error))
+      .catch((err) => console.log(err))
   }, [])
 
   const handleChangeColorRow = () => {
