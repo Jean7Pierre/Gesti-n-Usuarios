@@ -2,14 +2,17 @@ import { use, useCallback, useState, useMemo, useEffect } from 'react'
 import type { GetDataResponse } from '../../../api/users'
 import type { UserIdentity } from '../../../types.d'
 import RowTable from './RowTable'
+import { DeleteUserCommand } from '../../../commands/DeleteUserCommand'
+import type { CommandManager } from '../../../commands/types'
 
 interface Props {
   sorting: boolean
   oddEvenRowColor: string | null
   usersPromise: Promise<GetDataResponse>
+  commandManager: CommandManager
 }
 
-export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowColor }) => {
+export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowColor, commandManager }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
 
@@ -18,13 +21,16 @@ export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowCol
     setDeletedUserIds(new Set())
   }, [usersPromise])
 
-  // 4. Modificamos la función para que solo agregue el UUID al Set
-  const handleDeleteUser = useCallback(({ uuid }: UserIdentity) => {
-    setDeletedUserIds((prevSet) => {
-      const newSet = new Set(prevSet)
-      newSet.add(uuid)
-      return newSet
-    })
+  const handleDeleteUser = useCallback((user: UserIdentity) => {
+    const deleteReceiver = ({ uuid }: UserIdentity) => {
+      setDeletedUserIds((prevSet) => {
+        const newSet = new Set(prevSet)
+        newSet.add(uuid)
+        return newSet
+      })
+    }
+    const command = new DeleteUserCommand(deleteReceiver, { uuid: user.uuid })
+    commandManager.executeCommand(command)
   }, [])
 
   // 5. Filtramos los usuarios originales removiendo los que están en el Set de eliminados
