@@ -1,10 +1,4 @@
-/**
- * Interfaz para una entrada de log.
- */
-export interface LogEntry {
-  date: Date
-  description: string
-}
+import type { LogEntry } from './types.d'
 
 interface UserLogsTableProps {
   logs: LogEntry[]
@@ -17,7 +11,7 @@ export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
   return (
     <div className="w-full p-4">
       <h2 className="text-2xl font-bold text-slate-200 mb-4">Logs del Usuario</h2>
-      <div className="overflow-x-auto relative shadow-md sm:rounded-lg border border-slate-700 max-h-[50vh] overflow-y-auto">
+      <div className="overflow-x-auto relative shadow-md sm:rounded-lg border border-slate-700 min-h-[50vh] overflow-y-auto">
         <table className="w-full text-sm text-left text-slate-400">
           <thead className="text-xs text-slate-300 uppercase bg-slate-700 sticky top-0">
             <tr>
@@ -33,9 +27,7 @@ export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
             {logs?.length > 0 ? (
               logs?.map((log, index) => (
                 <tr key={index} className="bg-slate-800 border-b border-slate-700 hover:bg-slate-600/50">
-                  <td className="py-4 px-6 font-medium text-slate-50 whitespace-nowrap">
-                    {log.date.toLocaleString('es-ES')}
-                  </td>
+                  <td className="py-4 px-6 font-medium text-slate-50 whitespace-nowrap">{log.date}</td>
                   <td className="py-4 px-6">{log.description}</td>
                 </tr>
               ))

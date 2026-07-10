@@ -1,7 +1,8 @@
 import type { Command } from '../commands/types.d'
+import type { LogEntry } from '../components/features/types.d'
 
 export class CommandManager {
-  private commandHistory: string[] = []
+  private commandHistory: LogEntry[] = []
 
   executeCommand(command: Command): void {
     // 1. Ejecuta la acción
@@ -9,7 +10,19 @@ export class CommandManager {
 
     // 2. Registra la acción en el historial
     const description = command.getDescription()
-    this.commandHistory.push(`[${new Date().toISOString()}] - ${description}`)
+    const date = new Date().toLocaleString('es-ES', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    })
+    const entry = {
+      date,
+      description
+    }
+    this.commandHistory.push(entry)
 
     // Opcional: Imprime el historial en la consola para verlo en tiempo real
     console.log('--- Historial de Acciones ---')
@@ -17,7 +30,7 @@ export class CommandManager {
     console.log('---------------------------')
   }
 
-  getHistory(): string[] {
+  getHistory(): LogEntry[] {
     return this.commandHistory
   }
 }

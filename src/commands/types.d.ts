@@ -1,3 +1,5 @@
+import type { LogEntry } from '../components/features/types'
+
 /**
  * Interfaz Command (El Contrato).
  * Cualquier comando que queramos agregar, debe implementar esta interfaz. Garantiza que todos tengan un método execute().
@@ -15,5 +17,5 @@ export interface Command {
 
 export interface CommandManager {
   executeCommand: (command: Command) => void
-  getHistory: () => string[]
+  getHistory: () => LogEntry[]
 }

@@ -79,7 +79,7 @@ function App() {
             </>
           }
         />
-        <Route path="/logs" element={<UserLogsTable logs={[]} />} />
+        <Route path="/logs" element={<UserLogsTable logs={commandManager.getHistory()} />} />
       </Routes>
     </BrowserRouter>
   )
