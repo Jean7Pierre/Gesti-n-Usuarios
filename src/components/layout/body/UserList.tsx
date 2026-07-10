@@ -1,6 +1,6 @@
 import { use, useCallback, useState, useMemo, useEffect } from 'react'
 import type { GetDataResponse } from '../../../api/users'
-import type { UserIdentity } from '../../../types.d'
+import type { MappedUserResult, UserIdentity } from '../../../types.d'
 import RowTable from './RowTable'
 import { DeleteUserCommand } from '../../../commands/DeleteUserCommand'
 import type { CommandManager } from '../../../commands/types'
@@ -12,9 +12,19 @@ interface Props {
   commandManager: CommandManager
 }
 
+const SortBy = {
+  NONE: 'none',
+  COUNTRY: 'country',
+  FIRSTNAME: 'firstname',
+  LASTNAME: 'lastname'
+} as const
+
+type SortByTS = (typeof SortBy)[keyof typeof SortBy]
+
 export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowColor, commandManager }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
+  const [sortBy, setSortBy] = useState<SortByTS>(SortBy.NONE)
 
   // 3. Cuando la promesa principal cambia (ej. Botón Resetear), limpiamos los eliminados
   useEffect(() => {
@@ -38,10 +48,23 @@ export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowCol
     return users.filter((user) => !deletedUserIds.has(user.uuid))
   }, [users, deletedUserIds])
 
+  //diccionario para ordenar usuarios
+  const SORT_STRATEGIES = {
+    [SortBy.NONE]: (activeUsers: MappedUserResult[]) => activeUsers,
+    [SortBy.FIRSTNAME]: (users: MappedUserResult[]) =>
+      users.toSorted((a, b) => a.firstName.localeCompare(b.firstName)),
+    [SortBy.LASTNAME]: (users: MappedUserResult[]) =>
+      users.toSorted((a, b) => a.lastName.localeCompare(b.lastName)),
+    [SortBy.COUNTRY]: (users: MappedUserResult[]) =>
+      users.toSorted((a, b) => a.country.localeCompare(b.country))
+  }
+
+  const sortedByTable = () => {
+    return SORT_STRATEGIES[sortBy](activeUsers)
+  }
+
   // 6. Aplicamos tu lógica de ordenamiento sobre los usuarios activos
-  const filterByCountry = sorting
-    ? activeUsers.toSorted((a, b) => a.country.localeCompare(b.country))
-    : activeUsers
+  const filterByCountry = sortedByTable()
 
   return (
     <table className="w-full max-w-6xl border-collapse">
@@ -50,13 +73,31 @@ export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowCol
           <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
             Foto
           </th>
-          <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
+          <th
+            onClick={() => {
+              const newSort = sortBy === SortBy.FIRSTNAME ? SortBy.NONE : SortBy.FIRSTNAME
+              setSortBy(newSort)
+            }}
+            className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
+          >
             Nombre
           </th>
-          <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
+          <th
+            onClick={() => {
+              const newSort = sortBy === SortBy.LASTNAME ? SortBy.NONE : SortBy.LASTNAME
+              setSortBy(newSort)
+            }}
+            className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
+          >
             Apellido
           </th>
-          <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
+          <th
+            onClick={() => {
+              const newSort = sortBy === SortBy.COUNTRY ? SortBy.NONE : SortBy.COUNTRY
+              setSortBy(newSort)
+            }}
+            className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
+          >
             Pais
           </th>
           <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
