@@ -1,24 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useState, useTransition } from 'react'
 import './App.css'
-import { getData } from './api/users'
-import type { MappedUserResult, UserIdentity } from './types.d'
+import { fetchData, refetchData } from './api/users'
 import { Header } from './components/layout/header/Header'
 import { UserList } from './components/layout/body/UserList'
+import { ErrorBoundary } from 'react-error-boundary'
+import { Loading } from './components/common/Loading/Loading'
+import { ErrorFallback } from './components/common/Modal/ErrorFallback'
+import { URL_API } from './constants/constants'
 
 function App() {
-  const [users, setUsers] = useState<MappedUserResult[]>([])
   const [changeColorRow, setChangeColorRow] = useState(false)
   const [sorting, setSorting] = useState(false)
-  const initialStateRef = useRef<MappedUserResult[]>([])
-
-  useEffect(() => {
-    getData()
-      .then((data) => {
-        setUsers(data)
-        initialStateRef.current = data
-      })
-      .catch((err) => console.log(err))
-  }, [])
+  const [usersPromise, setUsersPromise] = useState(() =>
+    fetchData({ URL_API: 'https://randomuser.me/api/?format=json&seed=api&results=100&page=1' })
+  )
+  const [isPending, startTransition] = useTransition()
+  const [resetKey, setResetKey] = useState(0)
 
   const handleChangeColorRow = () => {
     setChangeColorRow(!changeColorRow)
@@ -30,14 +27,17 @@ function App() {
     setSorting(!sorting)
   }
 
-  const filterByCountry = sorting ? users.toSorted((a, b) => a.country.localeCompare(b.country)) : users
-
-  const handleDeleteUser = useCallback(({ uuid }: UserIdentity) => {
-    setUsers((prevState) => prevState.filter((user) => user.uuid !== uuid))
-  }, [])
-
   const handleResetInitialState = () => {
-    setUsers(initialStateRef.current)
+    startTransition(() => {
+      setResetKey((prevKey) => prevKey + 1)
+      setUsersPromise(fetchData({ URL_API }))
+    })
+  }
+
+  function handleRetry() {
+    startTransition(() => {
+      setUsersPromise(refetchData({ URL_API }))
+    })
   }
 
   return (
@@ -46,13 +46,19 @@ function App() {
         handleChangeColorRow={handleChangeColorRow}
         handleResetInitialState={handleResetInitialState}
         handleSortByCountry={handleSortByCountry}
+        isPending={isPending}
       />
-      <main className="flex justify-center p-4">
-        <UserList
-          filterByCountry={filterByCountry}
-          handleDeleteUser={handleDeleteUser}
-          oddEvenRowColor={oddEvenRowColor}
-        />
+      <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'} `}>
+        <ErrorBoundary onReset={handleRetry} resetKeys={[usersPromise]} fallbackRender={ErrorFallback}>
+          <Suspense fallback={<Loading />}>
+            <UserList
+              key={resetKey}
+              sorting={sorting}
+              oddEvenRowColor={oddEvenRowColor}
+              usersPromise={usersPromise}
+            />
+          </Suspense>
+        </ErrorBoundary>
       </main>
     </>
   )

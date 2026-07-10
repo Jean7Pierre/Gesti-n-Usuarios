@@ -3,8 +3,8 @@ import { mapCollection } from '../utils/mappers/DataMapper'
 
 export type GetDataResponse = MappedUserResult[] | []
 
-export async function getData(): Promise<GetDataResponse> {
-  const response = await fetch('https://randomuser.me/api/?format=json&seed=api&results=100&page=1')
+async function getData({ URL_API }: { URL_API: string }): Promise<GetDataResponse> {
+  const response = await fetch(URL_API)
   if (!response.ok) {
     throw new Error('Error al conectar con el servidor')
   }
@@ -24,4 +24,25 @@ export async function getData(): Promise<GetDataResponse> {
   })
 
   return mappedData
+}
+
+const cache = new Map<string, Promise<GetDataResponse>>()
+
+export function fetchData({ URL_API }: { URL_API: string }): Promise<GetDataResponse> {
+  if (!cache.has(URL_API)) {
+    const promise = getData({ URL_API }).catch((error) => {
+      // Si falla, limpiamos el caché para permitir reintentos futuros
+      cache.delete(URL_API)
+      throw error
+    })
+
+    cache.set(URL_API, promise)
+  }
+
+  return cache.get(URL_API)!
+}
+
+export function refetchData({ URL_API }: { URL_API: string }) {
+  cache.delete(URL_API)
+  return fetchData({ URL_API })
 }
