@@ -11,6 +11,7 @@ import { CommandManager } from './patterns/Command'
 import { SortByCountryCommand } from './commands/SortByCountryCommand'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { UserLogsTable } from './components/features/UserLogs'
+import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -22,8 +23,10 @@ function App() {
   const [resetKey, setResetKey] = useState(0)
 
   const [commandManager] = useState(() => new CommandManager())
+
   const handleChangeColorRow = () => {
-    setChangeColorRow(!changeColorRow)
+    const ChangeColorRow = new ChangeColorRowCommand(setChangeColorRow, changeColorRow)
+    commandManager.executeCommand(ChangeColorRow)
   }
 
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
