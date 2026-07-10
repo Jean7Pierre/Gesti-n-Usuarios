@@ -16,7 +16,6 @@ import { RetryCommand } from './commands/RetryCommand'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
-  const [sorting, setSorting] = useState(false)
   const [usersPromise, setUsersPromise] = useState(() =>
     fetchData({ URL_API: 'https://randomuser.me/api/?format=json&seed=api&results=100&page=1' })
   )
@@ -76,7 +75,6 @@ function App() {
                   <Suspense fallback={<Loading />}>
                     <UserList
                       key={resetKey}
-                      sorting={sorting}
                       oddEvenRowColor={oddEvenRowColor}
                       usersPromise={usersPromise}
                       commandManager={commandManager}

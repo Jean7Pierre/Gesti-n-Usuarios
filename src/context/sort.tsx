@@ -1,0 +1,18 @@
+import { createContext, useState } from 'react'
+import { SortBy } from '../constants/constants'
+
+type SortByTS = (typeof SortBy)[keyof typeof SortBy]
+
+interface SortContext {
+  sortBy: SortByTS
+  setSortBy: (param: SortByTS) => void
+}
+
+// 1. Crear el contexto
+export const SortContext = createContext<SortContext>({ sortBy: 'none', setSortBy: () => undefined })
+
+// 2. Proveer a la APP con el contexto
+export function SortContextProvider({ children }: { children: React.JSX.Element }) {
+  const [sortBy, setSortBy] = useState<SortByTS>(SortBy.NONE)
+  return <SortContext.Provider value={{ sortBy, setSortBy }}>{children}</SortContext.Provider>
+}

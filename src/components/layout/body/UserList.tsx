@@ -4,27 +4,22 @@ import type { MappedUserResult, UserIdentity } from '../../../types.d'
 import RowTable from './RowTable'
 import { DeleteUserCommand } from '../../../commands/DeleteUserCommand'
 import type { CommandManager } from '../../../commands/types'
+import { useSort } from '../../../hooks/useSort'
+import { SortBy } from '../../../constants/constants'
 
 interface Props {
-  sorting: boolean
   oddEvenRowColor: string | null
   usersPromise: Promise<GetDataResponse>
   commandManager: CommandManager
 }
 
-const SortBy = {
-  NONE: 'none',
-  COUNTRY: 'country',
-  FIRSTNAME: 'firstname',
-  LASTNAME: 'lastname'
-} as const
+//type SortByTS = (typeof SortBy)[keyof typeof SortBy]
 
-type SortByTS = (typeof SortBy)[keyof typeof SortBy]
-
-export const UserList: React.FC<Props> = ({ usersPromise, sorting, oddEvenRowColor, commandManager }) => {
+export const UserList: React.FC<Props> = ({ usersPromise, oddEvenRowColor, commandManager }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
-  const [sortBy, setSortBy] = useState<SortByTS>(SortBy.NONE)
+  //usando contexto global
+  const { sortBy, setSortBy } = useSort()
 
   // 3. Cuando la promesa principal cambia (ej. Botón Resetear), limpiamos los eliminados
   useEffect(() => {

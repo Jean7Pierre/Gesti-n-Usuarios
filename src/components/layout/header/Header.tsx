@@ -1,20 +1,17 @@
 import { useState } from 'react'
 import { ButtonLog } from '../../common/Buttons/Button'
+import { useSort } from '../../../hooks/useSort'
+import { SortBy } from '../../../constants/constants'
 
 interface Props {
   handleChangeColorRow: () => void
-  handleSortByCountry: () => void
   handleResetInitialState: () => void
   isPending: boolean
 }
 
-export const Header: React.FC<Props> = ({
-  handleChangeColorRow,
-  handleResetInitialState,
-  handleSortByCountry,
-  isPending
-}) => {
+export const Header: React.FC<Props> = ({ handleChangeColorRow, handleResetInitialState, isPending }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { sortBy, setSortBy } = useSort()
 
   const handleSetIsMenuOpen = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -36,7 +33,10 @@ export const Header: React.FC<Props> = ({
           Colorear Filas
         </button>
         <button
-          onClick={handleSortByCountry}
+          onClick={() => {
+            const newSort = sortBy === SortBy.COUNTRY ? SortBy.NONE : SortBy.COUNTRY
+            setSortBy(newSort)
+          }}
           className="bg-cyan-700 hover:bg-cyan-800 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-colors duration-300"
         >
           Ordenar País
