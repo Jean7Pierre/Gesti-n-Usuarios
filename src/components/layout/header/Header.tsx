@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { ButtonLog } from '../../common/Buttons/Button'
+
 interface Props {
   handleChangeColorRow: () => void
   handleSortByCountry: () => void
@@ -11,9 +14,20 @@ export const Header: React.FC<Props> = ({
   handleSortByCountry,
   isPending
 }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const handleSetIsMenuOpen = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
   return (
     <header className="p-6 flex flex-col items-center gap-6">
-      <h1 className="text-4xl font-extrabold text-cyan-400 tracking-tight">Prueba Técnica</h1>
+      <div className="relative w-full flex justify-center items-center">
+        <h1 className="text-4xl font-extrabold text-cyan-400 tracking-tight">Prueba Técnica</h1>
+        <ButtonLog handleSetIsMenuOpen={handleSetIsMenuOpen} isMenuOpen={isMenuOpen}>
+          Logs del usuario
+        </ButtonLog>
+      </div>
       <nav className="flex flex-wrap justify-center gap-4 items-center">
         <button
           onClick={handleChangeColorRow}
