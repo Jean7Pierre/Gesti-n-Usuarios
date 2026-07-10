@@ -7,6 +7,10 @@ import { ErrorBoundary } from 'react-error-boundary'
 import { Loading } from './components/common/Loading/Loading'
 import { ErrorFallback } from './components/common/Modal/ErrorFallback'
 import { URL_API } from './constants/constants'
+import { CommandManager } from './patterns/Command'
+import { SortByCountryCommand } from './commands/SortByCountryCommand'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { UserLogsTable } from './components/features/UserLogs'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -17,6 +21,7 @@ function App() {
   const [isPending, startTransition] = useTransition()
   const [resetKey, setResetKey] = useState(0)
 
+  const [commandManager] = useState(() => new CommandManager())
   const handleChangeColorRow = () => {
     setChangeColorRow(!changeColorRow)
   }
@@ -24,7 +29,8 @@ function App() {
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
 
   const handleSortByCountry = () => {
-    setSorting(!sorting)
+    const SortByCountry = new SortByCountryCommand(setSorting, sorting)
+    commandManager.executeCommand(SortByCountry)
   }
 
   const handleResetInitialState = () => {
@@ -41,26 +47,41 @@ function App() {
   }
 
   return (
-    <>
-      <Header
-        handleChangeColorRow={handleChangeColorRow}
-        handleResetInitialState={handleResetInitialState}
-        handleSortByCountry={handleSortByCountry}
-        isPending={isPending}
-      />
-      <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'} `}>
-        <ErrorBoundary onReset={handleRetry} resetKeys={[usersPromise]} fallbackRender={ErrorFallback}>
-          <Suspense fallback={<Loading />}>
-            <UserList
-              key={resetKey}
-              sorting={sorting}
-              oddEvenRowColor={oddEvenRowColor}
-              usersPromise={usersPromise}
-            />
-          </Suspense>
-        </ErrorBoundary>
-      </main>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Header
+                handleChangeColorRow={handleChangeColorRow}
+                handleResetInitialState={handleResetInitialState}
+                handleSortByCountry={handleSortByCountry}
+                isPending={isPending}
+              />
+              <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'}`}>
+                <ErrorBoundary
+                  onReset={handleRetry}
+                  resetKeys={[usersPromise]}
+                  fallbackRender={ErrorFallback}
+                >
+                  <Suspense fallback={<Loading />}>
+                    <UserList
+                      key={resetKey}
+                      sorting={sorting}
+                      oddEvenRowColor={oddEvenRowColor}
+                      usersPromise={usersPromise}
+                      commandManager={commandManager}
+                    />
+                  </Suspense>
+                </ErrorBoundary>
+              </main>
+            </>
+          }
+        />
+        <Route path="/logs" element={<UserLogsTable logs={[]} />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
