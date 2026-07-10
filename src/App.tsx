@@ -12,6 +12,7 @@ import { SortByCountryCommand } from './commands/SortByCountryCommand'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { UserLogsTable } from './components/features/UserLogs'
 import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
+import { RetryCommand } from './commands/RetryCommand'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -43,10 +44,14 @@ function App() {
     })
   }
 
-  function handleRetry() {
-    startTransition(() => {
-      setUsersPromise(refetchData({ URL_API }))
-    })
+  const handleRetry = () => {
+    const retryReceiver = (url: string) => {
+      startTransition(() => {
+        setUsersPromise(refetchData({ URL_API: url }))
+      })
+    }
+    const retry = new RetryCommand(retryReceiver, URL_API)
+    commandManager.executeCommand(retry)
   }
 
   return (
