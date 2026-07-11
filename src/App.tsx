@@ -12,7 +12,6 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { UserLogsTable } from './components/features/UserLogs'
 import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
 import { RetryCommand } from './commands/RetryCommand'
-import useDebounce from './hooks/useDebounce'
 import { useSearch } from './hooks/useSearch'
 
 function App() {
@@ -22,9 +21,8 @@ function App() {
   )
   const [isPending, startTransition] = useTransition()
   const [resetKey, setResetKey] = useState(0)
-  const debounce = useDebounce({ ms: 300 })
-  //const { search } = useSearch()
-  //const deferredQuery = useDeferredValue(search)
+  const { search } = useSearch()
+  const deferredQuery = useDeferredValue(search)
 
   const [commandManager] = useState(() => new CommandManager())
 
@@ -34,8 +32,6 @@ function App() {
   }
 
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
-  // Visual feedback for pending state:
-  // True if the current input value differs from the deferred value.
   //const isStale = search !== deferredQuery
 
   const handleResetInitialState = () => {
@@ -81,7 +77,7 @@ function App() {
                       oddEvenRowColor={oddEvenRowColor}
                       usersPromise={usersPromise}
                       commandManager={commandManager}
-                      debounce={debounce}
+                      debounce={deferredQuery}
                     />
                   </Suspense>
                 </ErrorBoundary>

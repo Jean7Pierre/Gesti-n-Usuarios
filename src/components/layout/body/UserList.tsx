@@ -16,7 +16,7 @@ interface Props {
   usersPromise: Promise<GetDataResponse>
   commandManager: CommandManager
   debounce: string
-  isStale: boolean
+  //isStale: boolean
 }
 
 //type SortByTS = (typeof SortBy)[keyof typeof SortBy]
@@ -25,8 +25,8 @@ export const UserList: React.FC<Props> = ({
   usersPromise,
   oddEvenRowColor,
   commandManager,
-  debounce,
-  isStale
+  debounce
+  //isStale
 }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
@@ -77,7 +77,7 @@ export const UserList: React.FC<Props> = ({
       : sortedByTable(activeUsers).filter((user) => normalize(user.country).includes(normalize(debounce)))
 
   return (
-    <table className={`w-full max-w-6xl border-collapse ${isStale ? 'opacity-60' : 'opacity-100'}`}>
+    <table className={`w-full max-w-6xl border-collapse`}>
       <thead className="bg-slate-800">
         <tr>
           <th className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left">
