@@ -6,22 +6,20 @@ import type { Command } from './types.d'
 //el objetivo del patron Command, es encapsular una solicitud o accion dentro de un objeto. Este es ese objeto.
 export class SortByCountryCommand implements Command {
   private setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>
-  private previousSort: SortByTS = SortBy.NONE
+  private previousSort: SortByTS
 
-  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>) {
+  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>, currentSort: SortByTS) {
     this.setSortBy = setSortBy
+    this.previousSort = currentSort
   }
 
   execute(): void {
-    this.setSortBy((prevState) => {
-      this.previousSort = prevState
-
-      return prevState === SortBy.COUNTRY ? SortBy.NONE : SortBy.COUNTRY
-    })
+    const newSort = this.previousSort === SortBy.COUNTRY ? SortBy.NONE : SortBy.COUNTRY
+    this.setSortBy(newSort)
   }
 
   getDescription(): string {
-    return `El usuario ha ${this.previousSort === 'country' ? 'activado' : 'desactivado'} el ordenamiento por país.`
+    return `${this.previousSort === SortBy.COUNTRY ? 'Desactivado' : 'Activado'} el ordenamiento por país.`
   }
 
   undo(): void {

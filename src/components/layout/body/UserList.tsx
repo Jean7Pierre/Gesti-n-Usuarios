@@ -106,7 +106,7 @@ export const UserList: React.FC<Props> = ({
           </th>
           <th
             onClick={() => {
-              const sortByCountry = new SortByCountryCommand(setSortBy)
+              const sortByCountry = new SortByCountryCommand(setSortBy, sortBy)
               commandManager.executeCommand(sortByCountry)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
