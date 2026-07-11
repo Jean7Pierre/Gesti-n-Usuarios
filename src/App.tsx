@@ -27,7 +27,7 @@ function App() {
   const [commandManager] = useState(() => new CommandManager())
 
   const handleChangeColorRow = () => {
-    const ChangeColorRow = new ChangeColorRowCommand(setChangeColorRow, changeColorRow)
+    const ChangeColorRow = new ChangeColorRowCommand(setChangeColorRow)
     commandManager.executeCommand(ChangeColorRow)
   }
 

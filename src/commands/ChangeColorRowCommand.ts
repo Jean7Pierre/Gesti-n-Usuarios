@@ -1,15 +1,18 @@
 import type { Command } from './types.d'
 
 export class ChangeColorRowCommand implements Command {
-  private setState: (arg: boolean) => void
-  private rowColorBoolean: boolean
-  constructor(setState: (arg: boolean) => void, rowColorBoolean: boolean) {
+  private setState: React.Dispatch<React.SetStateAction<boolean>>
+  private previousState: boolean = false
+
+  constructor(setState: React.Dispatch<React.SetStateAction<boolean>>) {
     this.setState = setState
-    this.rowColorBoolean = rowColorBoolean
   }
 
   execute(): void {
-    this.setState(!this.rowColorBoolean)
+    this.setState((prevState) => {
+      this.previousState = prevState
+      return !prevState
+    })
   }
 
   getDescription(): string {
@@ -17,6 +20,6 @@ export class ChangeColorRowCommand implements Command {
   }
 
   undo(): void {
-    this.setState(this.rowColorBoolean)
+    this.setState(this.previousState)
   }
 }
