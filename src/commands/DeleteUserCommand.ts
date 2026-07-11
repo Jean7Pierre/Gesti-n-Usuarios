@@ -1,4 +1,4 @@
-import type { UserIdentity } from '../types'
+import type { UserIdentity } from '../types.d'
 import type { Command } from './types.d'
 
 export class DeleteUserCommand implements Command {
