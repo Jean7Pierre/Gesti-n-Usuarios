@@ -3,13 +3,13 @@ import type { GetDataResponse } from '../../../api/users'
 import type { MappedUserResult, UserIdentity } from '../../../types.d'
 import RowTable from './RowTable'
 import { DeleteUserCommand } from '../../../commands/DeleteUserCommand'
-import type { CommandManager } from '../../../commands/types.d'
 import { useSort } from '../../../hooks/useSort'
 import { SortBy } from '../../../constants/constants'
 import { SortByCountryCommand } from '../../../commands/SortByCountryCommand'
 import { SortByFirstNameCommand } from '../../../commands/SortByFirstNameCommand'
 import { SortByLastNameCommand } from '../../../commands/SortByLastNameCommand'
 import normalize from '../../../utils/normalize'
+import type { CommandManager } from '../../../patterns/types.d'
 
 interface Props {
   oddEvenRowColor: string | null

@@ -13,6 +13,8 @@ import { UserLogsTable } from './components/features/UserLogs'
 import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
 import { RetryCommand } from './commands/RetryCommand'
 import { useSearch } from './hooks/useSearch'
+import { uiNotificationStore } from './observers/UINotification'
+import { ToastContainer } from './components/features/ToastContainer'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -25,6 +27,7 @@ function App() {
   const deferredQuery = useDeferredValue(search)
 
   const [commandManager] = useState(() => new CommandManager())
+  //const [notificationObserver] = useState(() => uiNotificationStore)
 
   const handleChangeColorRow = () => {
     const ChangeColorRow = new ChangeColorRowCommand(setChangeColorRow)
@@ -66,8 +69,17 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    commandManager.attach(uiNotificationStore)
+
+    return () => {
+      commandManager.detach(uiNotificationStore)
+    }
+  }, [])
+
   return (
     <BrowserRouter>
+      <ToastContainer />
       <Routes>
         <Route
           path="/"

@@ -1,12 +1,14 @@
 import type { Command } from '../commands/types.d'
 import type { LogEntry } from '../components/features/types.d'
+import { EventEmitter } from './Observer'
 
-export class CommandManager {
+export class CommandManager extends EventEmitter {
   private commandHistory: LogEntry[] = []
   private commandHistoryObject: Command[] = []
   private readonly MAX_HISTORY = 20
 
   executeCommand(command: Command): void {
+    this.notify({ type: 'start', message: `Ejecutando accion: ${command.getDescription()}` })
     // 1. Ejecuta la acción
     command.execute()
 
@@ -19,10 +21,6 @@ export class CommandManager {
     }
     this.commandHistory.push(entry)
     this.commandHistoryObject.push(command)
-
-    // Opcional: Imprime el historial en la consola para verlo en tiempo real
-    console.log('--- Historial de Commands ---')
-    this.commandHistoryObject.forEach((log) => console.log(log))
 
     // Límite para la bitácora visual
     if (this.commandHistory.length > this.MAX_HISTORY) {

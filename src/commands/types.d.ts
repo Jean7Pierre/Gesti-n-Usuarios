@@ -1,5 +1,3 @@
-import type { LogEntry } from '../components/features/types'
-
 /**
  * Interfaz Command (El Contrato).
  * Cualquier comando que queramos agregar, debe implementar esta interfaz. Garantiza que todos tengan un método execute().
@@ -18,10 +16,4 @@ export interface Command {
    * Metodo que se ejecuta cuando el usuario llama al comando a traves del teclado
    */
   undo(): void
-}
-
-export interface CommandManager {
-  executeCommand: (command: Command) => void
-  getHistory: () => LogEntry[]
-  undoLastCommand: () => void
 }
