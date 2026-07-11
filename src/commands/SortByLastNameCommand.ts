@@ -6,20 +6,22 @@ export class SortByLastNameCommand implements Command {
   private setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>
   private previousSort: SortByTS = SortBy.NONE
 
-  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>) {
+  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>, currentSort: SortByTS) {
     this.setSortBy = setSortBy
+    this.previousSort = currentSort
   }
 
   execute(): void {
-    this.setSortBy((prevState) => {
-      this.previousSort = prevState
-
-      return prevState === SortBy.LASTNAME ? SortBy.NONE : SortBy.LASTNAME
-    })
+    const nextSort = this.previousSort === SortBy.LASTNAME ? SortBy.NONE : SortBy.LASTNAME
+    this.setSortBy(nextSort)
   }
 
   getDescription(): string {
-    return `El usuari ha ${this.previousSort === 'lastname' ? 'activado' : 'desactivado'} el ordenamiento por apellido.`
+    // Nos basamos en 'previousSort' que ya fue capturado en el execute().
+    // Esto garantiza que el texto sea 100% preciso sin importar el asincronismo de React.
+    return this.previousSort === SortBy.LASTNAME
+      ? 'Desactivado el ordenamiento por apellido.'
+      : 'Activado el ordenamiento por apellido.'
   }
 
   undo(): void {

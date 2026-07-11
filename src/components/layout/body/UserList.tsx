@@ -97,7 +97,7 @@ export const UserList: React.FC<Props> = ({
           </th>
           <th
             onClick={() => {
-              const sortByLastName = new SortByLastNameCommand(setSortBy)
+              const sortByLastName = new SortByLastNameCommand(setSortBy, sortBy)
               commandManager.executeCommand(sortByLastName)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
