@@ -55,24 +55,21 @@ function App() {
   }
 
   useEffect(() => {
+    // 1. Configuración del atajo de teclado (Undo)
     const undo = (event: KeyboardEvent) => {
       if (event.ctrlKey && event.key.toLowerCase() === 'z') {
         event.preventDefault()
         commandManager.undoLastCommand()
       }
     }
-
     window.addEventListener('keydown', undo)
 
-    return () => {
-      window.removeEventListener('keydown', undo)
-    }
-  }, [])
-
-  useEffect(() => {
+    // 2. Suscripción a la tienda de notificaciones (Patrón Observer)
     commandManager.attach(uiNotificationStore)
 
+    // 3. Única función de limpieza para ambos servicios
     return () => {
+      window.removeEventListener('keydown', undo)
       commandManager.detach(uiNotificationStore)
     }
   }, [])

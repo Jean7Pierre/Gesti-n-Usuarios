@@ -1,4 +1,4 @@
-import { use, useCallback, useState, useMemo, useEffect } from 'react'
+import { use, useCallback, useState, useMemo } from 'react'
 import type { GetDataResponse } from '../../../api/users'
 import type { MappedUserResult, UserIdentity } from '../../../types.d'
 import RowTable from './RowTable'
@@ -19,8 +19,6 @@ interface Props {
   //isStale: boolean
 }
 
-//type SortByTS = (typeof SortBy)[keyof typeof SortBy]
-
 export const UserList: React.FC<Props> = ({
   usersPromise,
   oddEvenRowColor,
@@ -31,10 +29,6 @@ export const UserList: React.FC<Props> = ({
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
   const { sortBy, setSortBy } = useSort()
-
-  useEffect(() => {
-    setDeletedUserIds(new Set())
-  }, [usersPromise])
 
   const handleDeleteUser = useCallback((user: UserIdentity) => {
     const deleteReceiver = ({ uuid }: UserIdentity) => {
