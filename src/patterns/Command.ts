@@ -8,7 +8,7 @@ export class CommandManager extends EventEmitter {
   private readonly MAX_HISTORY = 20
 
   executeCommand(command: Command): void {
-    this.notify({ type: 'start', message: `Ejecutando accion: ${command.getDescription()}` })
+    this.notify({ type: 'start', message: `${command.getDescription()}` })
     // 1. Ejecuta la acción
     command.execute()
 
@@ -37,6 +37,7 @@ export class CommandManager extends EventEmitter {
     const lastConcreteCommand = this.commandHistoryObject.pop()
 
     if (lastConcreteCommand) {
+      this.notify({ type: 'start', message: `${lastConcreteCommand.getDescription()}` })
       lastConcreteCommand.undo()
 
       this.commandHistory.push({
