@@ -1,11 +1,10 @@
 import { createContext, useState } from 'react'
 import { SortBy } from '../constants/constants'
-
-type SortByTS = (typeof SortBy)[keyof typeof SortBy]
+import type { SortByTS } from '../types.d'
 
 interface SortContext {
   sortBy: SortByTS
-  setSortBy: (param: SortByTS) => void
+  setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>
 }
 
 // 1. Crear el contexto
