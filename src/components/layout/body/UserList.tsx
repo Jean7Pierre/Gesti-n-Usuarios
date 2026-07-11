@@ -30,22 +30,25 @@ export const UserList: React.FC<Props> = ({
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
   const { sortBy, setSortBy } = useSort()
 
-  const handleDeleteUser = useCallback((user: UserIdentity) => {
-    const deleteReceiver = ({ uuid }: UserIdentity) => {
-      setDeletedUserIds((prevSet) => new Set([...prevSet, uuid]))
-    }
+  const handleDeleteUser = useCallback(
+    (user: UserIdentity) => {
+      const deleteReceiver = ({ uuid }: UserIdentity) => {
+        setDeletedUserIds((prevSet) => new Set([...prevSet, uuid]))
+      }
 
-    const restoreReceiver = ({ uuid }: UserIdentity) => {
-      setDeletedUserIds((prevState) => {
-        const newSet = new Set(prevState)
-        newSet.delete(uuid)
-        return newSet
-      })
-    }
+      const restoreReceiver = ({ uuid }: UserIdentity) => {
+        setDeletedUserIds((prevState) => {
+          const newSet = new Set(prevState)
+          newSet.delete(uuid)
+          return newSet
+        })
+      }
 
-    const command = new DeleteUserCommand(deleteReceiver, { uuid: user.uuid }, restoreReceiver)
-    commandManager.executeCommand(command)
-  }, [])
+      const command = new DeleteUserCommand(deleteReceiver, { uuid: user.uuid }, restoreReceiver)
+      commandManager.executeCommand(command)
+    },
+    [commandManager]
+  )
 
   // 5. Filtramos los usuarios originales removiendo los que están en el Set de eliminados
   const activeUsers = useMemo(() => {

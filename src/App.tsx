@@ -72,7 +72,7 @@ function App() {
       window.removeEventListener('keydown', undo)
       commandManager.detach(uiNotificationStore)
     }
-  }, [])
+  }, [commandManager])
 
   return (
     <BrowserRouter>
