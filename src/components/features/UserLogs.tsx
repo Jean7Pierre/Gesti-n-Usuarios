@@ -27,7 +27,16 @@ export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
             {logs?.length > 0 ? (
               logs?.map((log, index) => (
                 <tr key={index} className="bg-slate-800 border-b border-slate-700 hover:bg-slate-600/50">
-                  <td className="py-4 px-6 font-medium text-slate-50 whitespace-nowrap">{log.date}</td>
+                  <td className="py-4 px-6 font-medium text-slate-50 whitespace-nowrap">
+                    {log.date.toLocaleString('es-ES', {
+                      year: 'numeric',
+                      month: '2-digit',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      second: '2-digit'
+                    })}
+                  </td>
                   <td className="py-4 px-6">{log.description}</td>
                 </tr>
               ))

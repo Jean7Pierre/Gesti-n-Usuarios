@@ -55,10 +55,7 @@ function App() {
     const undo = (event: KeyboardEvent) => {
       if (event.ctrlKey && event.key.toLowerCase() === 'z') {
         event.preventDefault()
-        const ConcreteCommand = commandManager.getHistoryCommands().slice(-1)[0]
-        console.log({ ConcreteCommand })
-        if (!(ConcreteCommand instanceof Object)) return
-        commandManager.executeCommandStaleState(ConcreteCommand)
+        commandManager.undoLastCommand()
       }
     }
 

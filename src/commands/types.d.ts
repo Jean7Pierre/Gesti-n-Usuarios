@@ -23,6 +23,5 @@ export interface Command {
 export interface CommandManager {
   executeCommand: (command: Command) => void
   getHistory: () => LogEntry[]
-  executeCommandStaleState: (command: Command) => void
-  getHistoryCommands: () => Command[]
+  undoLastCommand: () => void
 }

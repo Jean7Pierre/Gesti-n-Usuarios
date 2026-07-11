@@ -2,6 +2,6 @@
  * Interfaz para una entrada de log.
  */
 export interface LogEntry {
-  date: string
+  date: Date
   description: string
 }

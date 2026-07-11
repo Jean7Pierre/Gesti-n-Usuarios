@@ -4,6 +4,7 @@ import type { LogEntry } from '../components/features/types.d'
 export class CommandManager {
   private commandHistory: LogEntry[] = []
   private commandHistoryObject: Command[] = []
+  private readonly MAX_HISTORY = 20
 
   executeCommand(command: Command): void {
     // 1. Ejecuta la acción
@@ -11,14 +12,7 @@ export class CommandManager {
 
     // 2. Registra la acción en el historial
     const description = command.getDescription()
-    const date = new Date().toLocaleString('es-ES', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    })
+    const date = new Date()
     const entry = {
       date,
       description
@@ -29,19 +23,38 @@ export class CommandManager {
     // Opcional: Imprime el historial en la consola para verlo en tiempo real
     console.log('--- Historial de Commands ---')
     this.commandHistoryObject.forEach((log) => console.log(log))
+
+    // Límite para la bitácora visual
+    if (this.commandHistory.length > this.MAX_HISTORY) {
+      this.commandHistory.shift() // Elimina el elemento más antiguo
+    }
+
+    // Límite para los objetos en memoria
+    if (this.commandHistoryObject.length > this.MAX_HISTORY) {
+      this.commandHistoryObject.shift()
+    }
   }
 
-  executeCommandStaleState(command: Command): void {
-    command.undo()
+  undoLastCommand(): void {
+    const lastConcreteCommand = this.commandHistoryObject.pop()
 
-    this.commandHistoryObject.pop()
+    if (lastConcreteCommand) {
+      lastConcreteCommand.undo()
+
+      this.commandHistory.push({
+        date: new Date(),
+        description: `Deshizo: ${lastConcreteCommand.getDescription()}`
+      })
+      // verificar el límite aquí, ya que agregamos un nuevo log
+      if (this.commandHistory.length > this.MAX_HISTORY) {
+        this.commandHistory.shift()
+      }
+    } else {
+      console.log('No hay comandos para deshacer')
+    }
   }
 
   getHistory(): LogEntry[] {
     return this.commandHistory
-  }
-
-  getHistoryCommands(): Command[] {
-    return this.commandHistoryObject
   }
 }
