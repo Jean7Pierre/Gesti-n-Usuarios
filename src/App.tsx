@@ -29,12 +29,7 @@ function App() {
   }
 
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
-  /*
-  const handleSortByCountry = () => {
-    const SortByCountry = new SortByCountryCommand(setSorting, sorting)
-    commandManager.executeCommand(SortByCountry)
-  }
-*/
+
   const handleResetInitialState = () => {
     startTransition(() => {
       setResetKey((prevKey) => prevKey + 1)
@@ -62,7 +57,6 @@ function App() {
               <Header
                 handleChangeColorRow={handleChangeColorRow}
                 handleResetInitialState={handleResetInitialState}
-                //handleSortByCountry={handleSortByCountry}
                 isPending={isPending}
               />
               <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'}`}>
