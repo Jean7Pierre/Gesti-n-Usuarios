@@ -9,11 +9,11 @@ interface UserLogsTableProps {
  */
 export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
   return (
-    <div className="w-full p-4">
-      <h2 className="text-2xl font-bold text-slate-200 mb-4">Logs del Usuario</h2>
-      <div className="overflow-x-auto relative shadow-md sm:rounded-lg border border-slate-700 min-h-[50vh] overflow-y-auto">
+    <div className="w-[95%] lg:w-[80%] mx-auto p-4">
+      <h2 className="text-3xl font-bold text-slate-100 mb-6 text-center">Registro de Actividad</h2>
+      <div className="overflow-y-hidden overflow-x-hidden rounded-lg border border-slate-800 min-h-[50vh]">
         <table className="w-full text-sm text-left text-slate-400">
-          <thead className="text-xs text-slate-300 uppercase bg-slate-700 sticky top-0">
+          <thead className="text-xs text-slate-400 uppercase bg-slate-800/50 sticky top-0 backdrop-blur-sm">
             <tr>
               <th scope="col" className="py-3 px-6">
                 Fecha
@@ -26,7 +26,10 @@ export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
           <tbody>
             {logs?.length > 0 ? (
               logs?.map((log, index) => (
-                <tr key={index} className="bg-slate-800 border-b border-slate-700 hover:bg-slate-600/50">
+                <tr
+                  key={index}
+                  className="bg-slate-900/50 border-b border-slate-800 hover:bg-slate-800/50 transition-all duration-200 ease-out hover:scale-[1.02] hover:text-base"
+                >
                   <td className="py-4 px-6 font-medium text-slate-50 whitespace-nowrap">
                     {log.date.toLocaleString('es-ES', {
                       year: 'numeric',
@@ -41,7 +44,7 @@ export const UserLogsTable: React.FC<UserLogsTableProps> = ({ logs }) => {
                 </tr>
               ))
             ) : (
-              <tr className="bg-slate-800">
+              <tr className="bg-slate-900">
                 <td colSpan={2} className="py-4 px-6 text-center text-slate-500">
                   No hay acciones registradas todavía.
                 </td>
