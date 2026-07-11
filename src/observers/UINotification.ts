@@ -20,7 +20,7 @@ export class UINotification implements NotificationObserver {
     }
 
     // 2. Actualizamos el estado de manera inmutable
-    this.toasts = [...this.toasts, newToast]
+    this.toasts = [newToast, ...this.toasts]
 
     // 3. Notificamos a React que el estado cambió
     this.notifyListeners()
