@@ -15,4 +15,5 @@ export class RetryCommand implements Command {
   getDescription(): string {
     return 'Surgió un error y el usuario usó la funcion Retry del ErrorBoundary.'
   }
+  undo(): void {}
 }

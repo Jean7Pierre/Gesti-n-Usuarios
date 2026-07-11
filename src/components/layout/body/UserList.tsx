@@ -30,23 +30,26 @@ export const UserList: React.FC<Props> = ({
 }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
-  //usando contexto global
   const { sortBy, setSortBy } = useSort()
 
-  // 3. Cuando la promesa principal cambia (ej. Botón Resetear), limpiamos los eliminados
   useEffect(() => {
     setDeletedUserIds(new Set())
   }, [usersPromise])
 
   const handleDeleteUser = useCallback((user: UserIdentity) => {
     const deleteReceiver = ({ uuid }: UserIdentity) => {
-      setDeletedUserIds((prevSet) => {
-        const newSet = new Set(prevSet)
-        newSet.add(uuid)
+      setDeletedUserIds((prevSet) => new Set([...prevSet, uuid]))
+    }
+
+    const restoreReceiver = ({ uuid }: UserIdentity) => {
+      setDeletedUserIds((prevState) => {
+        const newSet = new Set(prevState)
+        newSet.delete(uuid)
         return newSet
       })
     }
-    const command = new DeleteUserCommand(deleteReceiver, { uuid: user.uuid })
+
+    const command = new DeleteUserCommand(deleteReceiver, { uuid: user.uuid }, restoreReceiver)
     commandManager.executeCommand(command)
   }, [])
 
@@ -85,8 +88,7 @@ export const UserList: React.FC<Props> = ({
           </th>
           <th
             onClick={() => {
-              const newSort = sortBy === SortBy.FIRSTNAME ? SortBy.NONE : SortBy.FIRSTNAME
-              const sortByName = new SortByFirstNameCommand(setSortBy, newSort)
+              const sortByName = new SortByFirstNameCommand(setSortBy)
               commandManager.executeCommand(sortByName)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
@@ -95,8 +97,7 @@ export const UserList: React.FC<Props> = ({
           </th>
           <th
             onClick={() => {
-              const newSort = sortBy === SortBy.LASTNAME ? SortBy.NONE : SortBy.LASTNAME
-              const sortByLastName = new SortByLastNameCommand(setSortBy, newSort)
+              const sortByLastName = new SortByLastNameCommand(setSortBy)
               commandManager.executeCommand(sortByLastName)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
@@ -105,8 +106,7 @@ export const UserList: React.FC<Props> = ({
           </th>
           <th
             onClick={() => {
-              const newSort = sortBy === SortBy.COUNTRY ? SortBy.NONE : SortBy.COUNTRY
-              const sortByCountry = new SortByCountryCommand(setSortBy, newSort)
+              const sortByCountry = new SortByCountryCommand(setSortBy)
               commandManager.executeCommand(sortByCountry)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"

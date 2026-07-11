@@ -1,21 +1,27 @@
-import type { Command } from './types'
-
-type params = 'none' | 'firstname'
+import type { Command } from './types.d'
+import { SortBy } from '../constants/constants'
+import type { SortByTS } from '../types.d'
 
 export class SortByFirstNameCommand implements Command {
-  private receiver: (value: params) => void
-  private value: params
+  private setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>
+  private previousSort: SortByTS = SortBy.NONE
 
-  constructor(receiver: (value: params) => void, value: params) {
-    this.receiver = receiver
-    this.value = value
+  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>) {
+    this.setSortBy = setSortBy
   }
 
   execute(): void {
-    this.receiver(this.value)
+    this.setSortBy((prevState) => {
+      this.previousSort = prevState
+
+      return prevState === SortBy.FIRSTNAME ? SortBy.NONE : SortBy.FIRSTNAME
+    })
   }
 
   getDescription(): string {
-    return `El usuario ha ${this.value === 'firstname' ? 'activado' : 'desactivado'} el ordenamiento por nombre.`
+    return `El usuario ha ${this.previousSort === 'firstname' ? 'activado' : 'desactivado'} el ordenamiento por nombre.`
+  }
+  undo(): void {
+    this.setSortBy(this.previousSort)
   }
 }

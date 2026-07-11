@@ -1,4 +1,4 @@
-import { Suspense, useDeferredValue, useState, useTransition } from 'react'
+import { Suspense, useDeferredValue, useEffect, useState, useTransition } from 'react'
 import './App.css'
 import { fetchData, refetchData } from './api/users'
 import { Header } from './components/layout/header/Header'
@@ -50,6 +50,23 @@ function App() {
     const retry = new RetryCommand(retryReceiver, URL_API)
     commandManager.executeCommand(retry)
   }
+
+  useEffect(() => {
+    const undo = (event: KeyboardEvent) => {
+      if (event.ctrlKey && event.key.toLowerCase() === 'z') {
+        const ConcreteCommand = commandManager.getHistoryCommands().slice(-1)[0]
+        console.log({ ConcreteCommand })
+        if (!(ConcreteCommand instanceof Object)) return
+        commandManager.executeCommandStaleState(ConcreteCommand)
+      }
+    }
+
+    window.addEventListener('keydown', undo)
+
+    return () => {
+      window.removeEventListener('keydown', undo)
+    }
+  }, [])
 
   return (
     <BrowserRouter>

@@ -15,4 +15,8 @@ export class ChangeColorRowCommand implements Command {
   getDescription(): string {
     return 'El usuario ha implementado un cambio de color en las filas.'
   }
+
+  undo(): void {
+    this.setState(this.rowColorBoolean)
+  }
 }
