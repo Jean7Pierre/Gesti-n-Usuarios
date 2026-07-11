@@ -8,6 +8,7 @@ import { useSort } from '../../../hooks/useSort'
 import { SortBy } from '../../../constants/constants'
 import { SortByCountryCommand } from '../../../commands/SortByCountryCommand'
 import { SortByFirstNameCommand } from '../../../commands/SortByFirstNameCommand'
+import { SortByLastNameCommand } from '../../../commands/SortByLastNameCommand'
 
 interface Props {
   oddEvenRowColor: string | null
@@ -83,7 +84,8 @@ export const UserList: React.FC<Props> = ({ usersPromise, oddEvenRowColor, comma
           <th
             onClick={() => {
               const newSort = sortBy === SortBy.LASTNAME ? SortBy.NONE : SortBy.LASTNAME
-              setSortBy(newSort)
+              const sortByLastName = new SortByLastNameCommand(setSortBy, newSort)
+              commandManager.executeCommand(sortByLastName)
             }}
             className="p-4 font-bold uppercase text-slate-400 border-b-2 border-slate-700 text-left"
           >
