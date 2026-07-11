@@ -1,3 +1,5 @@
+import { SortBy } from './constants/constants'
+
 export interface RandomUserResponse {
   results: UserResult[]
   info: Info
@@ -160,3 +162,5 @@ export type TRecord = {
   }
   nat: string
 }
+
+export type SortByTS = (typeof SortBy)[keyof typeof SortBy]
