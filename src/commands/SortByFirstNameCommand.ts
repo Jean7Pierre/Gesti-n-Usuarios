@@ -4,22 +4,20 @@ import type { SortByTS } from '../types.d'
 
 export class SortByFirstNameCommand implements Command {
   private setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>
-  private previousSort: SortByTS = SortBy.NONE
+  private previousSort: SortByTS
 
-  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>) {
+  constructor(setSortBy: React.Dispatch<React.SetStateAction<SortByTS>>, currentSort: SortByTS) {
     this.setSortBy = setSortBy
+    this.previousSort = currentSort
   }
 
   execute(): void {
-    this.setSortBy((prevState) => {
-      this.previousSort = prevState
-
-      return prevState === SortBy.FIRSTNAME ? SortBy.NONE : SortBy.FIRSTNAME
-    })
+    const newSort = this.previousSort === SortBy.FIRSTNAME ? SortBy.NONE : SortBy.FIRSTNAME
+    this.setSortBy(newSort)
   }
 
   getDescription(): string {
-    return `El usuario ha ${this.previousSort === 'firstname' ? 'activado' : 'desactivado'} el ordenamiento por nombre.`
+    return `${this.previousSort === SortBy.FIRSTNAME ? 'Desactivado' : 'Activado'} el ordenamiento por nombre.`
   }
   undo(): void {
     this.setSortBy(this.previousSort)
