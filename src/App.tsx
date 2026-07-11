@@ -12,6 +12,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { UserLogsTable } from './components/features/UserLogs'
 import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
 import { RetryCommand } from './commands/RetryCommand'
+import useDebounce from './hooks/useDebounce'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -20,6 +21,8 @@ function App() {
   )
   const [isPending, startTransition] = useTransition()
   const [resetKey, setResetKey] = useState(0)
+  const [search, setSearch] = useState('')
+  const debounce = useDebounce({ search, ms: 300 })
 
   const [commandManager] = useState(() => new CommandManager())
 
@@ -58,6 +61,8 @@ function App() {
                 handleChangeColorRow={handleChangeColorRow}
                 handleResetInitialState={handleResetInitialState}
                 isPending={isPending}
+                search={search}
+                setSearch={setSearch}
               />
               <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'}`}>
                 <ErrorBoundary
@@ -71,6 +76,7 @@ function App() {
                       oddEvenRowColor={oddEvenRowColor}
                       usersPromise={usersPromise}
                       commandManager={commandManager}
+                      debounce={debounce}
                     />
                   </Suspense>
                 </ErrorBoundary>

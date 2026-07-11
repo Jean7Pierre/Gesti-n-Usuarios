@@ -7,14 +7,26 @@ interface Props {
   handleChangeColorRow: () => void
   handleResetInitialState: () => void
   isPending: boolean
+  search: string
+  setSearch: (param: string) => void
 }
 
-export const Header: React.FC<Props> = ({ handleChangeColorRow, handleResetInitialState, isPending }) => {
+export const Header: React.FC<Props> = ({
+  handleChangeColorRow,
+  handleResetInitialState,
+  isPending,
+  search,
+  setSearch
+}) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { sortBy, setSortBy } = useSort()
 
   const handleSetIsMenuOpen = () => {
     setIsMenuOpen(!isMenuOpen)
+  }
+
+  const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.currentTarget.value)
   }
 
   return (
@@ -78,6 +90,8 @@ export const Header: React.FC<Props> = ({ handleChangeColorRow, handleResetIniti
         <form onSubmit={(event) => event.preventDefault()}>
           <label htmlFor="search"></label>
           <input
+            onChange={(event) => handleSearch(event)}
+            value={search}
             type="search"
             id="search"
             placeholder="Filtrar por pais"

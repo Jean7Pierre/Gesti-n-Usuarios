@@ -9,16 +9,18 @@ import { SortBy } from '../../../constants/constants'
 import { SortByCountryCommand } from '../../../commands/SortByCountryCommand'
 import { SortByFirstNameCommand } from '../../../commands/SortByFirstNameCommand'
 import { SortByLastNameCommand } from '../../../commands/SortByLastNameCommand'
+import normalize from '../../../utils/normalize'
 
 interface Props {
   oddEvenRowColor: string | null
   usersPromise: Promise<GetDataResponse>
   commandManager: CommandManager
+  debounce: string
 }
 
 //type SortByTS = (typeof SortBy)[keyof typeof SortBy]
 
-export const UserList: React.FC<Props> = ({ usersPromise, oddEvenRowColor, commandManager }) => {
+export const UserList: React.FC<Props> = ({ usersPromise, oddEvenRowColor, commandManager, debounce }) => {
   const users = use(usersPromise)
   const [deletedUserIds, setDeletedUserIds] = useState<Set<string>>(new Set())
   //usando contexto global
@@ -57,12 +59,15 @@ export const UserList: React.FC<Props> = ({ usersPromise, oddEvenRowColor, comma
       users.toSorted((a, b) => a.country.localeCompare(b.country))
   }
 
-  const sortedByTable = () => {
+  const sortedByTable = (activeUsers: MappedUserResult[]) => {
     return SORT_STRATEGIES[sortBy](activeUsers)
   }
 
   // 6. Aplicamos tu lógica de ordenamiento sobre los usuarios activos
-  const filterByCountry = sortedByTable()
+  const filterByCountry =
+    debounce === ''
+      ? sortedByTable(activeUsers)
+      : sortedByTable(activeUsers).filter((user) => normalize(user.country).includes(normalize(debounce)))
 
   return (
     <table className="w-full max-w-6xl border-collapse">
