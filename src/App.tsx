@@ -1,4 +1,4 @@
-import { Suspense, useState, useTransition } from 'react'
+import { Suspense, useDeferredValue, useState, useTransition } from 'react'
 import './App.css'
 import { fetchData, refetchData } from './api/users'
 import { Header } from './components/layout/header/Header'
@@ -13,6 +13,7 @@ import { UserLogsTable } from './components/features/UserLogs'
 import { ChangeColorRowCommand } from './commands/ChangeColorRowCommand'
 import { RetryCommand } from './commands/RetryCommand'
 import useDebounce from './hooks/useDebounce'
+import { useSearch } from './hooks/useSearch'
 
 function App() {
   const [changeColorRow, setChangeColorRow] = useState(false)
@@ -21,8 +22,9 @@ function App() {
   )
   const [isPending, startTransition] = useTransition()
   const [resetKey, setResetKey] = useState(0)
-  const [search, setSearch] = useState('')
-  const debounce = useDebounce({ search, ms: 300 })
+  const debounce = useDebounce({ ms: 300 })
+  //const { search } = useSearch()
+  //const deferredQuery = useDeferredValue(search)
 
   const [commandManager] = useState(() => new CommandManager())
 
@@ -32,6 +34,9 @@ function App() {
   }
 
   const oddEvenRowColor = changeColorRow ? 'odd:bg-slate-900/50 even:bg-stone-950/50' : null
+  // Visual feedback for pending state:
+  // True if the current input value differs from the deferred value.
+  //const isStale = search !== deferredQuery
 
   const handleResetInitialState = () => {
     startTransition(() => {
@@ -61,9 +66,8 @@ function App() {
                 handleChangeColorRow={handleChangeColorRow}
                 handleResetInitialState={handleResetInitialState}
                 isPending={isPending}
-                search={search}
-                setSearch={setSearch}
               />
+
               <main className={`flex justify-center p-4 ${isPending ? 'opacity-60' : 'opacity-100'}`}>
                 <ErrorBoundary
                   onReset={handleRetry}
@@ -73,6 +77,7 @@ function App() {
                   <Suspense fallback={<Loading />}>
                     <UserList
                       key={resetKey}
+                      //isStale={isStale}
                       oddEvenRowColor={oddEvenRowColor}
                       usersPromise={usersPromise}
                       commandManager={commandManager}

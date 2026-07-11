@@ -3,11 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { SortContextProvider } from './context/sort.tsx'
+import { ContextSearchProvider } from './context/search.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <SortContextProvider>
-      <App />
+      <ContextSearchProvider>
+        <App />
+      </ContextSearchProvider>
     </SortContextProvider>
   </StrictMode>
 )

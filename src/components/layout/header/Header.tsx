@@ -2,24 +2,18 @@ import { useState } from 'react'
 import { ButtonLog } from '../../common/Buttons/Button'
 import { useSort } from '../../../hooks/useSort'
 import { SortBy } from '../../../constants/constants'
+import { useSearch } from '../../../hooks/useSearch'
 
 interface Props {
   handleChangeColorRow: () => void
   handleResetInitialState: () => void
   isPending: boolean
-  search: string
-  setSearch: (param: string) => void
 }
 
-export const Header: React.FC<Props> = ({
-  handleChangeColorRow,
-  handleResetInitialState,
-  isPending,
-  search,
-  setSearch
-}) => {
+export const Header: React.FC<Props> = ({ handleChangeColorRow, handleResetInitialState, isPending }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { sortBy, setSortBy } = useSort()
+  const { search, setSearch } = useSearch()
 
   const handleSetIsMenuOpen = () => {
     setIsMenuOpen(!isMenuOpen)

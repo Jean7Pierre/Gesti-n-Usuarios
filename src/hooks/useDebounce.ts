@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useSearch } from './useSearch'
 
 type params = {
-  search: string
   ms: number
 }
 
-export default function useDebounce({ search, ms }: params) {
+export default function useDebounce({ ms }: params) {
+  const { search } = useSearch()
   const [debounce, setDebounce] = useState(search)
 
   useEffect(() => {
